@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnóstico Comercial — Insider Business × Cloud Humans</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --brand:#111111; --brand-dark:#0A0A0A; --brand-light:#DBDBDB; --brand-mid:#707070;
+  --ch-orange:#FF8C42; --ch-orange-light:#FFF5EE;
+  --green:#10B981; --green-light:#ECFDF5;
+  --amber:#F59E0B; --amber-light:#FFFBEB;
+  --blue:#3B82F6; --blue-light:#EFF6FF;
+  --purple:#8B5CF6; --purple-light:#F3EEFE;
+  --red:#EF4444;
+  --dark:#0d2900; --gray:#6B7280;
+  --gray-light:#FBFCF7; --gray-border:#E5E9DC;
+  --white:#FFFFFF; --text:#0e1a0a;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'DM Sans',sans-serif; background:var(--gray-light); color:var(--text); min-height:100vh; }
+.site-header { background:var(--white); border-bottom:1px solid var(--gray-border); padding:0 2rem; display:flex; align-items:center; justify-content:space-between; height:60px; position:sticky; top:0; z-index:100; }
+.logos { display:flex; align-items:center; gap:1.25rem; }
+.logo-client { display:flex; align-items:center; gap:0.5rem; }
+.logo-client .name { font-size:1.5rem; font-weight:700; color:var(--brand); letter-spacing:-0.04em; font-family:'DM Sans',sans-serif; text-transform:lowercase; }
+.logo-client img { height:36px; width:auto; max-width:160px; object-fit:contain; }
+.logo-sep { width:1px; height:24px; background:var(--gray-border); }
+.logo-ch img { height:32px; width:auto; display:block; }
+.header-badge { background:var(--brand-light); color:var(--brand-dark); font-size:0.75rem; font-weight:600; padding:0.3rem 0.75rem; border-radius:20px; letter-spacing:0.02em; }
+.nav-tabs { background:var(--white); border-bottom:1px solid var(--gray-border); display:flex; padding:0 2rem; overflow-x:auto; position:sticky; top:60px; z-index:90; }
+.nav-tab { padding:0.875rem 1.25rem; font-size:0.85rem; font-weight:500; color:var(--gray); cursor:pointer; border-bottom:2px solid transparent; white-space:nowrap; transition:all 0.2s; background:none; border:none; font-family:'DM Sans',sans-serif; }
+.nav-tab:hover { color:var(--brand); }
+.nav-tab.active { color:var(--brand); border-bottom-color:var(--brand); font-weight:600; }
+.main { max-width:1100px; margin:0 auto; padding:2.5rem 2rem; }
+.tab-content { display:none; }
+.tab-content.active { display:block; }
+.section-header { margin-bottom:2rem; }
+.section-title { font-size:1.5rem; font-weight:700; color:var(--text); letter-spacing:-0.02em; }
+.section-subtitle { font-size:0.875rem; color:var(--gray); margin-top:0.35rem; }
+.section-rule { width:32px; height:3px; background:var(--brand); border-radius:2px; margin-top:0.6rem; }
+
+.hero-grid { display:grid; grid-template-columns:1fr 1fr 1fr 1fr 1fr; gap:1rem; margin-bottom:1rem; }
+.hero-card { background:var(--white); border:1px solid var(--gray-border); border-radius:14px; padding:1.4rem; position:relative; overflow:hidden; }
+.hero-card.featured { background:linear-gradient(135deg, var(--brand-dark) 0%, var(--brand) 100%); border-color:transparent; }
+.hero-card .label { font-size:0.72rem; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; color:var(--gray); margin-bottom:0.5rem; }
+.hero-card.featured .label { color:rgba(255,255,255,0.85); }
+.hero-card .value { font-size:1.9rem; font-weight:700; color:var(--text); letter-spacing:-0.03em; line-height:1; transition:transform 0.18s; }
+.hero-card.featured .value { color:white; font-size:2.2rem; }
+.hero-card .sub { font-size:0.75rem; color:var(--gray); margin-top:0.4rem; }
+.hero-card.featured .sub { color:rgba(255,255,255,0.85); }
+.accent-bar { position:absolute; bottom:0; left:0; height:3px; width:100%; background:var(--brand); border-radius:0 0 14px 14px; }
+.hero-card.featured .accent-bar { background:rgba(255,255,255,0.3); }
+
+.sc-sel-row { display:flex; align-items:center; gap:0.5rem; margin-bottom:1rem; flex-wrap:wrap; }
+.sc-sel-btn { padding:0.35rem 0.9rem; border-radius:20px; font-size:0.8rem; font-weight:600; cursor:pointer; border:1.5px solid var(--gray-border); background:white; color:var(--gray); transition:all 0.15s; font-family:'DM Sans',sans-serif; }
+.sc-sel-btn:hover { border-color:var(--brand); color:var(--brand); }
+.sc-sel-btn.active { background:var(--brand); border-color:var(--brand); color:white; }
+.sc-sel-btn.custom { border-color:var(--brand); color:var(--brand-dark); }
+.sc-sel-btn.custom.active { background:var(--brand-dark); border-color:var(--brand-dark); }
+
+.tag-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin-bottom:2rem; }
+.tag-card { background:var(--white); border:1px solid var(--gray-border); border-radius:12px; padding:1.25rem; border-top:3px solid var(--brand); }
+.tag-card.orange { border-top-color:var(--ch-orange); }
+.tag-card.blue { border-top-color:var(--blue); }
+.tag-card.purple { border-top-color:var(--purple); }
+.tag-name { font-weight:700; font-size:0.95rem; color:var(--text); margin-bottom:0.25rem; }
+.tag-badge { display:inline-block; font-size:0.7rem; font-weight:700; padding:0.2rem 0.5rem; border-radius:6px; margin-bottom:0.75rem; background:var(--brand-light); color:var(--brand-dark); }
+.tag-card.orange .tag-badge { background:var(--ch-orange-light); color:var(--ch-orange); }
+.tag-card.blue .tag-badge { background:var(--blue-light); color:var(--blue); }
+.tag-card.purple .tag-badge { background:var(--purple-light); color:var(--purple); }
+.tag-desc { font-size:0.8rem; color:var(--gray); line-height:1.5; }
+.tag-pills { display:flex; gap:0.4rem; margin-top:0.75rem; flex-wrap:wrap; }
+.pill { font-size:0.68rem; font-weight:700; padding:0.2rem 0.5rem; border-radius:4px; }
+.pill-brand { background:var(--brand-light); color:var(--brand-dark); }
+.pill-orange { background:var(--ch-orange-light); color:var(--ch-orange); }
+.pill-blue { background:var(--blue-light); color:var(--blue); }
+.pill-purple { background:var(--purple-light); color:var(--purple); }
+.info-box { background:var(--green-light); border-left:3px solid var(--green); border-radius:0 10px 10px 0; padding:1rem 1.25rem; margin-top:1.5rem; font-size:0.875rem; color:var(--text); line-height:1.55; }
+.info-box strong { color:var(--green); }
+.brand-info-box { background:var(--brand-light); border-left:3px solid var(--brand); border-radius:0 10px 10px 0; padding:1rem 1.25rem; margin-bottom:2rem; font-size:0.85rem; color:var(--brand-dark); display:flex; align-items:center; gap:1rem; }
+
+.comp-section { background:var(--white); border:1px solid var(--gray-border); border-radius:14px; padding:1.75rem; }
+.comp-title { font-size:1rem; font-weight:700; margin-bottom:0.25rem; }
+.comp-sub { font-size:0.8rem; color:var(--gray); margin-bottom:1.5rem; }
+.bar-row { display:flex; align-items:flex-start; gap:1rem; margin-bottom:1.25rem; padding-bottom:1rem; border-bottom:1px dashed var(--gray-border); }
+.bar-row:last-of-type { border-bottom:none; padding-bottom:0; margin-bottom:0; }
+.bar-label { width:280px; flex-shrink:0; padding-top:0.15rem; }
+.bar-label .name { font-size:0.85rem; font-weight:600; color:var(--text); display:block; margin-bottom:0.2rem; line-height:1.3; }
+.bar-label .desc { font-size:0.72rem; color:var(--gray); line-height:1.45; display:block; }
+.bar-row .bar-track-wrap { flex:1; display:flex; align-items:center; gap:0.75rem; padding-top:0.25rem; flex-wrap:wrap; }
+.bar-track { flex:1; height:28px; background:var(--gray-light); border-radius:6px; overflow:hidden; min-width:120px; }
+.bar-fill { height:100%; border-radius:6px; display:flex; align-items:center; padding-left:0.75rem; transition:width .25s ease; }
+.bar-fill span { font-size:0.72rem; font-weight:600; color:white; white-space:nowrap; }
+.bar-pct { font-size:0.85rem; font-weight:700; color:var(--text); width:46px; text-align:right; }
+.bar-tag { font-size:0.7rem; font-weight:600; padding:0.15rem 0.5rem; border-radius:4px; width:96px; text-align:center; flex-shrink:0; }
+.bar-tag.edicao { background:var(--ch-orange-light); color:var(--ch-orange); }
+.bar-tag.conteudo { background:var(--brand-light); color:var(--brand-dark); }
+.bar-tag.visualizacao { background:var(--blue-light); color:var(--blue); }
+.bar-tag.n3 { background:var(--purple-light); color:var(--purple); }
+.bar-customize { display:flex; align-items:center; gap:0.5rem; }
+.bar-customize select { padding:0.25rem 0.4rem; font-size:0.7rem; border:1px solid var(--gray-border); border-radius:6px; background:white; font-family:'DM Sans',sans-serif; cursor:pointer; }
+.bar-customize input[type=range] { width:80px; accent-color:var(--brand); }
+.bar-customize .ret-pct { font-family:'DM Mono',monospace; font-size:0.7rem; font-weight:700; color:var(--brand-dark); width:36px; text-align:right; }
+.switch-mini { position:relative; display:inline-block; width:32px; height:18px; }
+.switch-mini input { opacity:0; width:0; height:0; }
+.switch-mini span { position:absolute; cursor:pointer; inset:0; background:#cbd0bf; border-radius:18px; transition:.2s; }
+.switch-mini span::before { content:""; position:absolute; height:14px; width:14px; left:2px; top:2px; background:white; border-radius:50%; transition:.2s; }
+.switch-mini input:checked + span { background:var(--brand); }
+.switch-mini input:checked + span::before { transform:translateX(14px); }
+.bar-row.excluded { opacity:0.4; }
+.bar-row.excluded .bar-fill { background:#cbd0bf !important; }
+
+#comp-live-banner { display:none; background:linear-gradient(135deg,var(--brand-dark) 0%,var(--brand) 100%); color:white; padding:1.25rem 1.75rem; border-radius:14px; margin-bottom:1rem; box-shadow:0 6px 20px rgba(0,0,0,0.15); position:sticky; top:108px; z-index:50; }
+#comp-live-banner .live-row { display:flex; align-items:center; justify-content:space-between; gap:1.5rem; flex-wrap:wrap; }
+#comp-live-banner .label { font-size:0.72rem; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; opacity:0.85; margin-bottom:0.2rem; }
+#comp-live-banner .num-row { display:flex; align-items:baseline; gap:0.6rem; }
+#comp-live-banner .live-num { font-size:2.4rem; font-weight:700; letter-spacing:-0.03em; line-height:1; transition:transform 0.18s; }
+#comp-live-banner .delta { font-size:0.85rem; opacity:0.85; }
+#comp-live-banner .help { font-size:0.78rem; opacity:0.9; line-height:1.5; max-width:340px; }
+
+.mode-toggle { display:inline-flex; background:var(--white); border:1px solid var(--gray-border); border-radius:10px; padding:3px; margin-bottom:1.25rem; }
+.mode-toggle button { padding:0.45rem 1rem; font-size:0.8rem; font-weight:600; border:none; background:transparent; color:var(--gray); border-radius:8px; cursor:pointer; font-family:'DM Sans',sans-serif; }
+.mode-toggle button.active { background:var(--brand); color:white; }
+
+.impact-card { background:var(--white); border:1px solid var(--gray-border); border-radius:14px; padding:1.5rem; }
+.impact-card.highlight { border-color:var(--brand); }
+.impact-label { font-size:0.72rem; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; color:var(--gray); margin-bottom:0.75rem; }
+.impact-compare { display:flex; align-items:center; gap:1rem; margin-bottom:0.75rem; }
+.impact-before, .impact-after { text-align:center; flex:1; }
+.impact-arrow { font-size:1.2rem; color:var(--brand); }
+.impact-val { font-size:1.6rem; font-weight:800; font-family:'DM Mono',monospace; letter-spacing:-0.03em; line-height:1; }
+.impact-val.before { color:var(--gray); }
+.impact-val.after { color:var(--green); }
+.impact-sub { font-size:0.72rem; color:var(--gray); margin-top:0.3rem; }
+.impact-delta { font-size:0.78rem; font-weight:700; background:var(--green-light); color:var(--green); padding:0.25rem 0.65rem; border-radius:20px; display:inline-block; }
+.metrics-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1.5rem; }
+.scale-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-bottom:1.5rem; }
+.scale-card { background:var(--gray-light); border-radius:12px; padding:1.25rem; text-align:center; }
+.scale-card.featured { background:var(--brand-light); border:1.5px solid var(--brand-mid); }
+.scale-val { font-family:'DM Mono',monospace; font-size:1.8rem; font-weight:700; color:var(--brand); letter-spacing:-0.03em; }
+.scale-label { font-size:0.78rem; color:var(--gray); margin-top:0.3rem; line-height:1.4; }
+.time-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; }
+.time-card { background:var(--white); border:1px solid var(--gray-border); border-radius:12px; padding:1.25rem; }
+.time-icon { font-size:1.4rem; margin-bottom:0.5rem; }
+.time-title { font-size:0.9rem; font-weight:700; color:var(--text); margin-bottom:0.3rem; }
+.time-desc { font-size:0.78rem; color:var(--gray); line-height:1.45; }
+.op-control { display:flex; align-items:center; gap:0.5rem; margin-bottom:1rem; flex-wrap:wrap; }
+.op-control label { font-size:0.78rem; font-weight:500; color:var(--gray); width:140px; }
+.ctrl-btn { width:32px; height:32px; border-radius:50%; border:2px solid var(--brand); background:white; color:var(--brand); font-size:1.1rem; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; font-family:'DM Sans',sans-serif; }
+.ctrl-btn:hover { background:var(--brand); color:white; }
+.ctrl-val-op { font-size:1.2rem; font-weight:700; color:var(--brand); min-width:4rem; text-align:center; font-family:'DM Mono',monospace; }
+
+.methods-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; }
+.method-card { background:var(--white); border:1px solid var(--gray-border); border-radius:12px; overflow:hidden; }
+.method-head { background:var(--brand); color:white; padding:0.875rem 1rem; font-weight:700; font-size:0.9rem; }
+.method-body { padding:1rem; }
+.method-desc { font-size:0.8rem; color:var(--gray); margin-bottom:0.875rem; line-height:1.5; font-weight:500; text-align:center; }
+.vant { font-size:0.78rem; color:var(--green); font-weight:600; margin-bottom:0.2rem; }
+.method-text { font-size:0.76rem; color:var(--gray); line-height:1.45; }
+
+.audit-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; }
+.ticket-card { background:var(--white); border:1px solid var(--gray-border); border-radius:14px; overflow:hidden; }
+.ticket-head { padding:0.875rem 1.25rem; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--gray-border); background:var(--gray-light); }
+.ticket-tag-label { font-size:0.72rem; font-weight:700; font-family:'DM Mono',monospace; color:var(--gray); letter-spacing:0.02em; }
+.ticket-badge { font-size:0.68rem; font-weight:700; padding:0.2rem 0.6rem; border-radius:20px; white-space:nowrap; }
+.ticket-badge.edicao { background:var(--ch-orange-light); color:var(--ch-orange); }
+.ticket-badge.visualizacao { background:var(--blue-light); color:var(--blue); }
+.ticket-badge.conteudo { background:var(--brand-light); color:var(--brand-dark); }
+.ticket-badge.n3 { background:var(--purple-light); color:var(--purple); }
+.ticket-body { padding:1.25rem; }
+.ticket-chat { margin-bottom:1rem; }
+.msg-bubble { font-size:0.8rem; line-height:1.55; padding:0.6rem 0.85rem; border-radius:12px 12px 12px 4px; background:#f0f2f5; color:var(--text); display:inline-block; max-width:100%; }
+.msg-bubble.agent { background:var(--brand-light); color:var(--brand-dark); border-radius:12px 12px 4px 12px; margin-top:0.4rem; }
+.msg-who { font-size:0.65rem; color:var(--gray); margin-top:0.25rem; }
+.ticket-why { background:var(--gray-light); border-radius:8px; padding:0.75rem 1rem; font-size:0.78rem; color:var(--gray); line-height:1.55; border-left:3px solid var(--brand); }
+.ticket-why strong { color:var(--brand-dark); }
+.audit-filter-bar { display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; margin-bottom:1.25rem; }
+.audit-filter-bar .filter-label { font-size:0.78rem; font-weight:600; color:var(--gray); margin-right:0.25rem; }
+.filter-btn { padding:0.3rem 0.85rem; border-radius:20px; font-size:0.78rem; font-weight:600; cursor:pointer; border:1.5px solid var(--gray-border); background:white; color:var(--gray); transition:all 0.15s; font-family:'DM Sans',sans-serif; white-space:nowrap; }
+.filter-btn:hover { border-color:var(--brand); color:var(--brand); }
+.filter-btn.active { background:var(--brand); border-color:var(--brand); color:white; }
+.filter-btn.edicao.active { background:var(--ch-orange); border-color:var(--ch-orange); color:white; }
+.filter-btn.viz.active { background:var(--blue); border-color:var(--blue); color:white; }
+.filter-btn.cont.active { background:var(--brand); border-color:var(--brand); color:white; }
+.filter-btn.n3.active { background:var(--purple); border-color:var(--purple); color:white; }
+.audit-count { font-size:0.78rem; color:var(--gray); margin-left:auto; }
+.ticket-card.hidden { display:none; }
+
+.roi-grid { display:grid; grid-template-columns:1fr 1.4fr; gap:1.25rem; }
+.roi-input { background:var(--white); border:1px solid var(--gray-border); border-radius:14px; padding:1.5rem; }
+.roi-input h4 { font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--gray); margin-bottom:1rem; }
+.roi-field { margin-bottom:1rem; }
+.roi-field label { display:block; font-size:0.78rem; font-weight:500; color:var(--text); margin-bottom:0.35rem; }
+.roi-field input { width:100%; padding:0.55rem 0.75rem; font-family:'DM Sans',sans-serif; font-size:0.9rem; border:1px solid var(--gray-border); border-radius:8px; background:white; color:var(--text); }
+.roi-output { background:linear-gradient(135deg,var(--dark) 0%,#1f3d10 100%); color:white; border-radius:14px; padding:1.75rem; }
+.roi-output h4 { font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--brand-mid); margin-bottom:0.5rem; }
+.roi-period { display:inline-flex; background:rgba(255,255,255,0.08); border-radius:8px; padding:3px; margin-bottom:1.25rem; }
+.roi-period button { padding:0.35rem 0.85rem; font-size:0.75rem; font-weight:600; border:none; background:transparent; color:rgba(255,255,255,0.7); border-radius:6px; cursor:pointer; font-family:'DM Sans',sans-serif; }
+.roi-period button.active { background:var(--brand); color:white; }
+.roi-result { background:rgba(255,255,255,0.08); border-radius:10px; padding:1rem 1.25rem; margin-bottom:0.75rem; display:flex; justify-content:space-between; align-items:center; }
+.roi-result.feat { background:rgba(255,255,255,0.18); border:1px solid rgba(255,255,255,0.3); }
+.roi-result .lbl { font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--brand-mid); display:block; margin-bottom:0.2rem; }
+.roi-result .desc { font-size:0.7rem; color:rgba(255,255,255,0.7); }
+.roi-result .val { font-family:'DM Mono',monospace; font-size:1.4rem; font-weight:700; color:white; }
+.roi-result.feat .val { color:var(--brand); font-size:1.6rem; }
+
+@media(max-width:768px) {
+  .hero-grid { grid-template-columns:1fr 1fr; }
+  .tag-grid { grid-template-columns:1fr; }
+  .methods-grid { grid-template-columns:1fr 1fr; }
+  .bar-label { width:130px; font-size:0.72rem; }
+  .audit-grid { grid-template-columns:1fr; }
+  .metrics-grid { grid-template-columns:1fr; }
+  .roi-grid { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body><header class="site-header">
+<div class="logos">
+<div class="logo-client"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9Im5vbmUiIHZpZXdCb3g9IjAgMCAxMzcgMjIiIGhlaWdodD0iMjIiIHdpZHRoPSIxMzciPgo8cGF0aCBmaWxsPSJibGFjayIgZD0iTTUuNzc1MDYgMC42NjAxNTZIMFYyMS42NjAySDUuNzc1MDZWMC42NjAxNTZaIj48L3BhdGg+CjxwYXRoIGZpbGw9ImJsYWNrIiBkPSJNNjIuNzI1IDAuNjYwMTU2SDU2Ljk0OTlWMjEuNjYwMkg2Mi43MjVWMC42NjAxNTZaIj48L3BhdGg+CjxwYXRoIGZpbGw9ImJsYWNrIiBkPSJNMzIuMTkyIDE0LjA5NzFINDkuNTE3MVYxNS43ODQ5SDMyLjE5MlYyMS42NjAySDU1LjI5MjJWOC4yMjE4NkgzNy45NjdWNi41MzU0Mkg1NS4yOTIyVjAuNjYwMTU2SDMyLjE5MlYxNC4wOTcxWiI+PC9wYXRoPgo8cGF0aCBmaWxsPSJibGFjayIgZD0iTTg5LjE0MTggMjEuNTY3MVYyMS42NjAySDExMi4yNDJWMTUuNzg0OUg5NC45MTY5VjE0LjA5NzFIMTEyLjI0MlY4LjIyMTg2SDk0LjkxNjlWNi41MzU0MkgxMTIuMjQyVjAuNjYwMTU2SDg5LjE0MThWMjEuNTY3MVoiPjwvcGF0aD4KPHBhdGggZmlsbD0iYmxhY2siIGQ9Ik03LjQzMjc0IDIxLjY2MDJIMTMuMjA3OFY2LjQ2NzY1SDI0Ljc1NzlWMjEuNjYwMkgzMC41MzNWMC42NjAxNTZINy40MzI3NFYyMS42NjAyWiI+PC9wYXRoPgo8cGF0aCBmaWxsPSJibGFjayIgZD0iTTEzNyA4LjQ0OTExVjYuMzA4MThDMTM3IDMuMTg5MTQgMTM0LjUxNCAwLjY2MDE1NiAxMzEuNDQ4IDAuNjYwMTU2SDExMy45VjIxLjY2MDJIMTE5LjY3NVYxNC4wOTg1SDEyOC4zMzhMMTMwLjk3NCAyMS42NjAySDEzNy4wMDFMMTM0LjA5OSAxMy40MTU0QzEzNS44MjggMTIuNDU4NSAxMzcuMDAxIDEwLjU5NCAxMzcuMDAxIDguNDUwNDRMMTM3IDguNDQ5MTFaTTExOS42NzUgNi41MzU0MkgxMzEuMjI1VjguMjIxODZIMTE5LjY3NVY2LjUzNTQyWiI+PC9wYXRoPgo8cGF0aCBmaWxsPSJibGFjayIgZD0iTTgxLjkzMTEgMC42NjAxNTZINjQuMzgyNlYyMS42NjAySDgxLjkzMTFDODQuOTk3IDIxLjY2MDIgODcuNDgyOCAxOS4xMzEyIDg3LjQ4MjggMTYuMDEyMVY2LjMwODE4Qzg3LjQ4MjggMy4xODkxNCA4NC45OTcgMC42NjAxNTYgODEuOTMxMSAwLjY2MDE1NlpNODEuNzA3OCAxNS43ODQ5SDcwLjE1NzZWNi41MzU0Mkg4MS43MDc4VjE1Ljc4MzZWMTUuNzg0OVoiPjwvcGF0aD4KPC9zdmc+Cg==" alt="Insider Business"></div>
+<div class="logo-sep"></div>
+<div class="logo-ch"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgNDgiIGhlaWdodD0iMzYiIHdpZHRoPSIxMzUiPjxjaXJjbGUgY3g9IjE0IiBjeT0iMjQiIHI9IjEzIiBmaWxsPSIjRjVDNEE4IiBvcGFjaXR5PSIwLjkiLz48Y2lyY2xlIGN4PSIyNCIgY3k9IjI0IiByPSIxMyIgZmlsbD0iI0YwOTA2MCIgb3BhY2l0eT0iMC45MiIvPjxjaXJjbGUgY3g9IjIwIiBjeT0iMjgiIHI9IjkiIGZpbGw9IiNFODcyNEEiIG9wYWNpdHk9IjAuODUiLz48dGV4dCB4PSI0NCIgeT0iMjAiIGZvbnQtZmFtaWx5PSJETSBTYW5zLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxMTExMTEiPkNsb3VkPC90ZXh0Pjx0ZXh0IHg9IjQ0IiB5PSIzNiIgZm9udC1mYW1pbHk9IkRNIFNhbnMsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMyIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzExMTExMSI+SHVtYW5zPC90ZXh0Pjwvc3ZnPg==" alt="Cloud Humans"></div>
+</div>
+<div class="header-badge">Diagnóstico Comercial · 298 conversas analisadas</div>
+</header><nav class="nav-tabs">
+<button class="nav-tab active" onclick="showTab('visao-geral',this)">Visão geral</button>
+<button class="nav-tab" onclick="showTab('composicao',this)">Composição da base</button>
+<button class="nav-tab" onclick="showTab('impacto',this)">Impacto operacional</button>
+<button class="nav-tab" onclick="showTab('operacao',this)">Alinhamento operacional</button>
+<button class="nav-tab" onclick="showTab('auditoria',this)">Amostras de auditoria</button>
+</nav><main class="main">
+<div id="visao-geral" class="tab-content active">
+<div class="section-header">
+<div class="section-title">Diagnóstico Comercial — Insider Business</div>
+<div class="section-subtitle">298 conversas analisadas · 12 macro-temas consolidados · Últimos 90 dias</div>
+<div class="section-rule"></div>
+</div>
+
+<div class="sc-sel-row">
+<span style="font-size:0.8rem;font-weight:600;color:var(--gray)">Cenário:</span>
+<button class="sc-sel-btn" id="sel-Conservador" onclick="setHeroScenario('Conservador')">Conservador</button>
+<button class="sc-sel-btn active" id="sel-Realista" onclick="setHeroScenario('Realista')">Realista</button>
+<button class="sc-sel-btn" id="sel-Otimista" onclick="setHeroScenario('Otimista')">Otimista</button>
+<span style="width:1px;height:20px;background:var(--gray-border);margin:0 0.25rem"></span>
+<button class="sc-sel-btn custom" id="sel-Customizado" onclick="setHeroScenario('Customizado')">Customizado</button>
+<span style="font-size:0.7rem;color:var(--gray);margin-left:0.5rem">↳ ajuste por tema na aba Composição</span>
+</div>
+
+<div class="hero-grid">
+<div class="hero-card featured">
+<div class="label">Teto de automação</div>
+<div class="value" id="hero-teto">93%</div>
+<div class="sub" id="hero-teto-sub">Cenário Realista</div>
+<div class="accent-bar"></div>
+</div>
+<div class="hero-card">
+<div class="label">Tickets analisados</div>
+<div class="value">298</div>
+<div class="sub">12 temas · Últimos 90 dias</div>
+<div class="accent-bar"></div>
+</div>
+<div class="hero-card">
+<div class="label">Conteúdo</div>
+<div class="value" style="color:#111111" id="card-cont-pct">80%</div>
+<div class="sub"><span id="card-cont-n">237</span> tickets · <span style="font-weight:700;color:#111111">teto 100%</span></div>
+<div class="accent-bar" style="background:#111111"></div>
+</div>
+<div class="hero-card">
+<div class="label">Edição</div>
+<div class="value" style="color:#FF8C42" id="card-ed-pct">0%</div>
+<div class="sub"><span id="card-ed-n">0</span> tickets · <span style="font-weight:700;color:#FF8C42" id="card-ed-teto">teto 55%</span></div>
+<div class="accent-bar" style="background:#FF8C42"></div>
+</div>
+<div class="hero-card">
+<div class="label">Visualização</div>
+<div class="value" style="color:#2563EB" id="card-viz-pct">21%</div>
+<div class="sub"><span id="card-viz-n">63</span> tickets · <span style="font-weight:700;color:#2563EB" id="card-viz-teto">teto 75%</span></div>
+<div class="accent-bar" style="background:#2563EB"></div>
+</div>
+<div class="hero-card" style="border:2px solid #8B5CF6;background:#F3EEFE">
+<div class="label" style="color:#8B5CF6">⚠ Humano obrigatório</div>
+<div class="value" style="color:#8B5CF6" id="card-n3-pct">0.0%</div>
+<div class="sub" style="color:#8B5CF6;font-weight:600"><span id="card-n3-n">0</span> tickets · escalonamento</div>
+<div class="accent-bar" style="background:#8B5CF6"></div>
+</div>
+</div>
+
+<div class="brand-info-box">
+<span style="font-size:1.2rem">📋</span>
+<div>
+<strong>Sobre a análise:</strong> Operação B2B de venda de uniformes corporativos personalizados via WhatsApp. 437 conversas coletadas do Chatwoot (Insider Business), últimos 90 dias. 298 tickets úteis após filtro de ruído. Clustering em macro-temas via embeddings + classificação na taxonomia de 5 classes da Cloud Humans.
+</div>
+</div>
+
+<div style="margin:2rem 0 1rem">
+<div class="section-title" style="font-size:1.15rem">Diagnóstico da operação atual</div>
+<div class="section-rule"></div>
+<p style="font-size:0.9rem;color:var(--gray);margin:0.5rem 0 1.25rem">Os números abaixo refletem a operação <strong>sem automação</strong> — 100% das 3.000 demandas/mês atendidas por humanos, incluindo perguntas repetitivas que nunca deveriam chegar ao vendedor.</p>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-bottom:2rem">
+
+<div style="border:1.5px solid #e5e7eb;border-radius:12px;padding:1.25rem;background:#fff8f8;border-left:4px solid #ef4444">
+<div style="font-size:0.75rem;font-weight:700;color:#ef4444;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.4rem">Tempo perdido em FAQs</div>
+<div style="font-size:2rem;font-weight:800;color:#111;line-height:1">68%</div>
+<div style="font-size:0.82rem;color:#555;margin-top:.4rem">das demandas são perguntas respondíveis por FAQ — nunca deveriam chegar ao vendedor</div>
+</div>
+
+<div style="border:1.5px solid #e5e7eb;border-radius:12px;padding:1.25rem;background:#fff8f8;border-left:4px solid #ef4444">
+<div style="font-size:0.75rem;font-weight:700;color:#ef4444;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.4rem">Sem segmentação de leads</div>
+<div style="font-size:2rem;font-weight:800;color:#111;line-height:1">79%</div>
+<div style="font-size:0.82rem;color:#555;margin-top:.4rem">dos leads marcados como tier3 — leads grandes e pequenos tratados exatamente igual</div>
+</div>
+
+<div style="border:1.5px solid #e5e7eb;border-radius:12px;padding:1.25rem;background:#fff8f8;border-left:4px solid #f59e0b">
+<div style="font-size:0.75rem;font-weight:700;color:#f59e0b;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.4rem">Leads sem qualificação</div>
+<div style="font-size:2rem;font-weight:800;color:#111;line-height:1">16%</div>
+<div style="font-size:0.82rem;color:#555;margin-top:.4rem">chegam sem contexto suficiente — form de entrada não captura as informações mínimas</div>
+</div>
+
+<div style="border:1.5px solid #e5e7eb;border-radius:12px;padding:1.25rem;background:#fff8f8;border-left:4px solid #f59e0b">
+<div style="font-size:0.75rem;font-weight:700;color:#f59e0b;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.4rem">Estoque como gargalo</div>
+<div style="font-size:2rem;font-weight:800;color:#111;line-height:1">12%</div>
+<div style="font-size:0.82rem;color:#555;margin-top:.4rem">das demandas são sobre disponibilidade de polo — um FAQ de estoque resolveria instantaneamente</div>
+</div>
+
+</div>
+
+<div style="border:1.5px solid #e5e7eb;border-radius:12px;padding:1.25rem;background:#f9fafb;margin-bottom:2rem">
+<div style="font-size:0.8rem;font-weight:700;color:#374151;margin-bottom:.75rem">O que esses números significam na prática</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem 1.5rem">
+<div style="font-size:0.82rem;color:#555">🔴 Vendedor responde "qual o prazo?" 200× por mês em vez de fechar pedidos</div>
+<div style="font-size:0.82rem;color:#555">🔴 Lead grande espera o mesmo tempo que lead de 30 peças — sem priorização</div>
+<div style="font-size:0.82rem;color:#555">🟡 Form captura volume mas não captura modelo, cor e grade — vendedor repergunta em 100% dos casos</div>
+<div style="font-size:0.82rem;color:#555">🟡 Follow-up feito manualmente (labels follow_urgente, followup) — leads esfriam enquanto o time está ocupado</div>
+</div>
+</div>
+
+<div class="section-header">
+<div class="section-title" style="font-size:1.15rem">Como classificamos os tickets</div>
+<div class="section-rule"></div>
+</div>
+<div class="tag-grid">
+<div class="tag-card"><div class="tag-name">Conteúdo</div><div class="tag-badge">100% nos 3 cenários</div><div class="tag-desc">FAQ pura — base de conhecimento resolve. "Como funciona", "qual o prazo", "o que é".</div><div class="tag-pills"><span class="pill pill-brand">Cons. 100%</span><span class="pill pill-brand">Real. 100%</span><span class="pill pill-brand">Otim. 100%</span></div></div>
+<div class="tag-card orange"><div class="tag-name">Edição</div><div class="tag-badge" style="background:var(--ch-orange-light);color:var(--ch-orange)">40% → 55% → 75%</div><div class="tag-desc">Exige escrita via API — cancelar, alterar cadastro, resetar senha. Teto cresce com integrações.</div><div class="tag-pills"><span class="pill pill-orange">Cons. 40%</span><span class="pill pill-orange">Real. 55%</span><span class="pill pill-orange">Otim. 75%</span></div></div>
+<div class="tag-card blue"><div class="tag-name">Visualização</div><div class="tag-badge" style="background:var(--blue-light);color:var(--blue)">60% → 75% → 85%</div><div class="tag-desc">Consulta read-only — status, rastreio, "onde está meu pedido". Integração de leitura resolve.</div><div class="tag-pills"><span class="pill pill-blue">Cons. 60%</span><span class="pill pill-blue">Real. 75%</span><span class="pill pill-blue">Otim. 75%</span></div></div>
+<div class="tag-card purple"><div class="tag-name">Escalonado N3</div><div class="tag-badge" style="background:var(--purple-light);color:var(--purple)">0% → 0% → 0%</div><div class="tag-desc">Humano sempre — negociação B2B, jurídico, contexto ambíguo. Handoff direto para o time.</div><div class="tag-pills"><span class="pill pill-purple">Cons. 0%</span><span class="pill pill-purple">Real. 0%</span><span class="pill pill-purple">Otim. 0%</span></div></div>
+</div>
+
+<div class="info-box">
+<strong>✓ Contexto Insider Business:</strong> 80% Conteúdo · 0% Edição · 20% Visualização · 0.0% N3. <em>Orcamento Inicial</em> concentra 26.5% do volume; top-3 somam 61.6%. Teto de automação: <strong>90% conservador</strong> a <strong>95% otimista</strong>.
+</div>
+</div><div id="composicao" class="tab-content">
+<div class="section-header">
+<div class="section-title">Composição da base de suporte</div>
+<div class="section-subtitle">12 macro-temas consolidados · 298 tickets · ordenado por volume</div>
+<div class="section-rule"></div>
+</div>
+<div class="mode-toggle">
+<button class="active" onclick="setCompMode('view',this)">Visualização padrão</button>
+<button onclick="setCompMode('custom',this)">Modo Customizado</button>
+</div>
+<div id="comp-live-banner">
+<div class="live-row">
+<div>
+<div class="label">⚡ Teto Customizado (ao vivo)</div>
+<div class="num-row">
+<span class="live-num" id="live-teto">95%</span>
+<span class="delta" id="live-delta">vs. Realista padrão</span>
+</div>
+</div>
+<div class="help">Mexa os controles abaixo e veja o teto recalcular em tempo real. O mesmo número aparece na aba <strong>Visão Geral</strong>.</div>
+</div>
+</div>
+<div class="comp-section">
+<div class="comp-title">Principais temas — Insider Business</div>
+<div class="comp-sub">No modo Customizado: ajuste automatizar / classe / retenção por tema e o teto recalcula em tempo real.</div>
+<div class="bar-row" data-id="tag0" data-class="Conteúdo" data-total="79">
+<div class="bar-label">
+<span class="name">Orcamento Inicial</span>
+<span class="desc">Primeiro contato solicitando orçamento de camisetas personalizadas para empresa</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:100.0%;background:#111111"><span>79 tickets</span></div></div>
+<div class="bar-pct">26.5%</div>
+<div class="bar-tag conteudo">Conteúdo</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" selected>Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="100" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag0-pct">100%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag1" data-class="Visualização" data-total="54">
+<div class="bar-label">
+<span class="name">Disponibilidade Polo</span>
+<span class="desc">Clientes perguntam sobre disponibilidade, cores e previsão de reposição do modelo polo</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:68.4%;background:#3B82F6"><span>54 tickets</span></div></div>
+<div class="bar-pct">18.1%</div>
+<div class="bar-tag visualizacao">Visualização</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" >Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" selected>Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="75" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag1-pct">75%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag2" data-class="Conteúdo" data-total="51">
+<div class="bar-label">
+<span class="name">Outros (long tail)</span>
+<span class="desc">TAGs com volume baixo individual: White Label Etiqueta, Criacao Arte Design, Desconto Volume, Formas Pagamento, Agasalhos Frio, Indicacao Modelo Funcional, Uniformes Especiais Franquias, Produto Site vs B2B.... Mistura FAQ-resolvíveis com casos pontuais.</span>
+<div style="margin-top:0.4rem;line-height:1.6"><code style="font-family:'DM Mono',monospace;font-size:0.68rem;color:var(--gray);background:var(--gray-light);padding:0 0.3rem;border-radius:3px">White Label Etiqueta 6</code> · <code style="font-family:'DM Mono',monospace;font-size:0.68rem;color:var(--gray);background:var(--gray-light);padding:0 0.3rem;border-radius:3px">Criacao Arte Design 6</code> · <code style="font-family:'DM Mono',monospace;font-size:0.68rem;color:var(--gray);background:var(--gray-light);padding:0 0.3rem;border-radius:3px">Desconto Volume 5</code> · <code style="font-family:'DM Mono',monospace;font-size:0.68rem;color:var(--gray);background:var(--gray-light);padding:0 0.3rem;border-radius:3px">Formas Pagamento 4</code> · <code style="font-family:'DM Mono',monospace;font-size:0.68rem;color:var(--gray);background:var(--gray-light);padding:0 0.3rem;border-radius:3px">Agasalhos Frio 4</code></div>
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:64.6%;background:#111111"><span>51 tickets</span></div></div>
+<div class="bar-pct">17.0%</div>
+<div class="bar-tag conteudo">Conteúdo</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" selected>Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="100" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag2-pct">100%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag3" data-class="Conteúdo" data-total="24">
+<div class="bar-label">
+<span class="name">Regras Personalizacao</span>
+<span class="desc">Dúvidas sobre locais, tamanhos e limitações de estampa nas peças</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:30.4%;background:#111111"><span>24 tickets</span></div></div>
+<div class="bar-pct">8.1%</div>
+<div class="bar-tag conteudo">Conteúdo</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" selected>Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="100" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag3-pct">100%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag4" data-class="Conteúdo" data-total="22">
+<div class="bar-label">
+<span class="name">Pedido Misto Modelos</span>
+<span class="desc">Dúvidas sobre como combinar diferentes modelos, cores ou marcas em um mesmo pedido</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:27.8%;background:#111111"><span>22 tickets</span></div></div>
+<div class="bar-pct">7.4%</div>
+<div class="bar-tag conteudo">Conteúdo</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" selected>Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="100" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag4-pct">100%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag5" data-class="Conteúdo" data-total="18">
+<div class="bar-label">
+<span class="name">Minimo e Quantidade</span>
+<span class="desc">Perguntas sobre quantidade mínima de pedido e variação de preço por volume</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:22.8%;background:#111111"><span>18 tickets</span></div></div>
+<div class="bar-pct">6.0%</div>
+<div class="bar-tag conteudo">Conteúdo</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" selected>Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="100" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag5-pct">100%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag6" data-class="Conteúdo" data-total="12">
+<div class="bar-label">
+<span class="name">Diferenca Modelos</span>
+<span class="desc">Comparações entre Tech T-Shirt, Daily T-Shirt e outros modelos do catálogo</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:15.2%;background:#111111"><span>12 tickets</span></div></div>
+<div class="bar-pct">4.0%</div>
+<div class="bar-tag conteudo">Conteúdo</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" selected>Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="100" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag6-pct">100%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag7" data-class="Conteúdo" data-total="10">
+<div class="bar-label">
+<span class="name">Mockup e Amostras</span>
+<span class="desc">Perguntas sobre mockup virtual prévio e disponibilidade de amostras físicas</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:12.7%;background:#111111"><span>10 tickets</span></div></div>
+<div class="bar-pct">3.4%</div>
+<div class="bar-tag conteudo">Conteúdo</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" selected>Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="100" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag7-pct">100%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag8" data-class="Visualização" data-total="7">
+<div class="bar-label">
+<span class="name">Tonalidades Cores</span>
+<span class="desc">Consultas sobre tonalidades específicas de cores disponíveis no estoque</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:8.9%;background:#3B82F6"><span>7 tickets</span></div></div>
+<div class="bar-pct">2.3%</div>
+<div class="bar-tag visualizacao">Visualização</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" >Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" selected>Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="75" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag8-pct">75%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag9" data-class="Conteúdo" data-total="7">
+<div class="bar-label">
+<span class="name">O Que Inclui Preco</span>
+<span class="desc">Dúvidas sobre o que está incluído no preço: frete, mockup, bag, personalização</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:8.9%;background:#111111"><span>7 tickets</span></div></div>
+<div class="bar-pct">2.3%</div>
+<div class="bar-tag conteudo">Conteúdo</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" selected>Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="100" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag9-pct">100%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag10" data-class="Conteúdo" data-total="7">
+<div class="bar-label">
+<span class="name">Prazo Producao Entrega</span>
+<span class="desc">Perguntas sobre prazo de produção e entrega das camisetas personalizadas</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:8.9%;background:#111111"><span>7 tickets</span></div></div>
+<div class="bar-pct">2.3%</div>
+<div class="bar-tag conteudo">Conteúdo</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" selected>Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="100" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag10-pct">100%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag11" data-class="Conteúdo" data-total="7">
+<div class="bar-label">
+<span class="name">Catalogo Modelos</span>
+<span class="desc">Solicitação de catálogo de modelos, cores e preços disponíveis</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:8.9%;background:#111111"><span>7 tickets</span></div></div>
+<div class="bar-pct">2.3%</div>
+<div class="bar-tag conteudo">Conteúdo</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" selected>Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="100" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag11-pct">100%</span>
+</div>
+</div>
+</div>
+</div>
+</div><div id="impacto" class="tab-content">
+<div class="section-header">
+<div class="section-title">Impacto operacional</div>
+<div class="section-subtitle">Calculadora dinâmica baseada no cenário selecionado</div>
+<div class="section-rule"></div>
+</div>
+<div class="mode-toggle">
+<button class="active" onclick="setImpactMode('qual',this)">Impacto qualitativo</button>
+<button onclick="setImpactMode('roi',this)">Modo ROI</button>
+</div>
+<div id="impact-qual">
+<div class="op-control">
+<label>Tickets/mês</label>
+<button class="ctrl-btn" onclick="changeOp('vol',-500)">−</button>
+<span class="ctrl-val-op" id="op-vol">3,000</span>
+<button class="ctrl-btn" onclick="changeOp('vol',500)">+</button>
+</div>
+<div class="op-control">
+<label>1ª resposta (h)</label>
+<button class="ctrl-btn" onclick="changeOp('ttr',-1)">−</button>
+<span class="ctrl-val-op" id="op-ttr">4</span>
+<button class="ctrl-btn" onclick="changeOp('ttr',1)">+</button>
+</div>
+<div class="op-control">
+<label>Resolução (h)</label>
+<button class="ctrl-btn" onclick="changeOp('trt',-1)">−</button>
+<span class="ctrl-val-op" id="op-trt">24</span>
+<button class="ctrl-btn" onclick="changeOp('trt',1)">+</button>
+</div>
+<div class="op-control">
+<label>CSAT atual (%)</label>
+<button class="ctrl-btn" onclick="changeOp('csat',-2)">−</button>
+<span class="ctrl-val-op" id="op-csat">75</span>
+<button class="ctrl-btn" onclick="changeOp('csat',2)">+</button>
+</div>
+<div class="metrics-grid" id="metricsGrid"></div>
+<div style="font-size:0.95rem;font-weight:700;color:var(--text);margin:1.5rem 0 0.75rem">📈 Capacidade de escalar</div>
+<div class="scale-grid" id="scaleGrid"></div>
+<div style="font-size:0.95rem;font-weight:700;color:var(--text);margin:1.5rem 0 0.75rem">⏱️ Tempo do time liberado</div>
+<div class="time-grid" id="timeGrid"></div>
+</div>
+<div id="impact-roi" style="display:none">
+<div class="roi-grid">
+<div class="roi-input">
+<h4>Inputs</h4>
+<div class="roi-field"><label>Volume mensal de tickets</label><input type="number" id="roi-vol" value="3000"></div>
+<div class="roi-field"><label>Custo por ticket resolvido (R$)</label><input type="text" id="roi-price"><div style="font-size:0.7rem;color:var(--gray);margin-top:0.3rem">Auto-calculado pela tabela de preços ClaudIA conforme volume. Você pode editar.</div></div>
+<div class="roi-field"><label>Custo de setup (R$)</label><input type="number" id="roi-setup" value="40000"></div>
+<div class="roi-field"><label>Teto aplicado</label><input type="text" id="roi-teto" readonly style="background:var(--gray-light)"></div>
+</div>
+<div class="roi-output">
+<h4>Resultados</h4>
+<div class="roi-period"><button class="active" onclick="setRoiPeriod('mes',this)">Por mês</button><button onclick="setRoiPeriod('ano',this)">Por ano</button></div>
+<div class="roi-result feat"><div><span class="lbl">Tickets resolvidos pela ClaudIA</span><span class="desc">com base no teto aplicado</span></div><span class="val" id="roi-resolvidos">—</span></div>
+<div class="roi-result"><div><span class="lbl">Custo variável da ClaudIA</span><span class="desc">tickets × preço/ticket</span></div><span class="val" id="roi-custo">—</span></div>
+<div class="roi-result"><div><span class="lbl">Custo por ticket resolvido</span><span class="desc">incluindo amortização de setup (12m)</span></div><span class="val" id="roi-cpt">—</span></div>
+<div class="roi-result"><div><span class="lbl">Tickets residuais (humanos)</span><span class="desc">complexidade alta / N3</span></div><span class="val" id="roi-residual">—</span></div>
+</div>
+</div>
+</div>
+</div><div id="operacao" class="tab-content">
+<div class="section-header">
+<div class="section-title">Alinhamento operacional</div>
+<div class="section-subtitle">Como construir a base de conhecimento da ClaudIA pra Insider Business</div>
+<div class="section-rule"></div>
+</div>
+<div class="methods-grid">
+<div class="method-card"><div class="method-head">📋 Diagnóstico → IDS</div><div class="method-body"><div class="method-desc">O próprio output deste relatório vira a primeira leva de IDS</div><div class="vant">✓ Cobertura imediata</div><div class="method-text">Os conteúdos canônicos gerados aqui (perguntas + respostas) são importados direto pra base. Top temas cobertos no dia 1.</div></div></div>
+<div class="method-card"><div class="method-head">🔄 Conversas reais</div><div class="method-body"><div class="method-desc">Após go-live, monitoramento contínuo dos tickets que a IA não resolveu</div><div class="vant">✓ Aprende com a operação</div><div class="method-text">Toda semana novas perguntas frequentes são incorporadas à IDS. A base evolui com o uso real.</div></div></div>
+<div class="method-card"><div class="method-head">📚 Base existente</div><div class="method-body"><div class="method-desc">FAQs, central de ajuda, manuais internos do cliente</div><div class="vant">✓ Reaproveitamento</div><div class="method-text">Importação e adaptação ao formato N1 da ClaudIA. Versão controlada, audit trail completo.</div></div></div>
+<div class="method-card"><div class="method-head">🛠️ Integrações API</div><div class="method-body"><div class="method-desc">Conectar ClaudIA aos sistemas internos do cliente</div><div class="vant">✓ Destrava Edição + Visualização</div><div class="method-text">APIs de consulta de status, escrita em cadastro, recuperação de senha. Sem integração: só Conteúdo automatiza (80% da base).</div></div></div>
+</div>
+</div><div id="auditoria" class="tab-content">
+<div class="section-header">
+<div class="section-title">Amostras de auditoria</div>
+<div class="section-subtitle">Um ticket real por macro-tema · PII removida · 12 exemplos</div>
+<div class="section-rule"></div>
+</div>
+<div class="audit-filter-bar" id="auditFilterBar">
+<span class="filter-label">Filtrar:</span>
+<button class="filter-btn active" onclick="filterAudit('all',this)">Todos</button>
+<button class="filter-btn cont" onclick="filterAudit('classif-conteudo',this)">🟢 Conteúdo</button>
+<button class="filter-btn edicao" onclick="filterAudit('classif-edicao',this)">🟠 Edição</button>
+<button class="filter-btn viz" onclick="filterAudit('classif-visualizacao',this)">🔵 Visualização</button>
+<button class="filter-btn n3" onclick="filterAudit('classif-n3',this)">🟣 N3</button>
+<span class="audit-count" id="auditCount"></span>
+</div>
+<div class="audit-grid">
+<div class="ticket-card" data-classif="conteudo" data-tag="tag0">
+<div class="ticket-head">
+<span class="ticket-tag-label">Orcamento Inicial</span>
+<span class="ticket-badge conteudo">🟢 Conteúdo</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">seria para um evento da empresa | Modelo da peça: em dúvida ainda, queria ver o valor da unidade de cada uma para pedido maior
+Quantidade de peças: 80
+Cor desejada das camisetas: preta
+Tipo de estampa: (ex: frente, costas ou ambos) am</div>
+<div class="msg-bubble agent">Oi eduardo coelho! Tudo bem? Aqui é a equipe da Insider Business. Recebemos seu interesse em um pedido de 51 a 100 peças e queremos entender um pouquinho mais sobre a sua necessidade. Para começar, pa | Olá Eduardo! Tudo bem? 🙂
+
+Muito prazer, me chamo Leonardo, e vou ser seu contato de relacionament</div>
+<div class="msg-who">79 tickets · 26.5% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Conteúdo?</strong> Primeiro contato solicitando orçamento de camisetas personalizadas para empresa</div>
+</div>
+</div><div class="ticket-card" data-classif="visualizacao" data-tag="tag1">
+<div class="ticket-head">
+<span class="ticket-tag-label">Disponibilidade Polo</span>
+<span class="ticket-badge visualizacao">🔵 Visualização</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">usar na empresa | vcs fazem polo ? | Sim queremos polo</div>
+<div class="msg-bubble agent">Oi LUANA Caroline! Tudo bem? Aqui é a equipe da Insider Business. Recebemos seu interesse em um pedido de 51 a 100 peças e queremos entender um pouquinho mais sobre a sua necessidade. Para começar, pa | Oi Ana, boa tarde! 
+Agradeço pelo contato. 
+
+Nós produzimos polo em modelagem masculina, mas no m</div>
+<div class="msg-who">54 tickets · 18.1% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Visualização?</strong> Clientes perguntam sobre disponibilidade, cores e previsão de reposição do modelo polo</div>
+</div>
+</div><div class="ticket-card" data-classif="conteudo" data-tag="tag2">
+<div class="ticket-head">
+<span class="ticket-tag-label">Outros (long tail)</span>
+<span class="ticket-badge conteudo">🟢 Conteúdo</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">(sem amostra)</div>
+
+<div class="msg-who">51 tickets · 17.0% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Conteúdo?</strong> TAGs com volume baixo individual: White Label Etiqueta, Criacao Arte Design, Desconto Volume, Formas Pagamento, Agasalhos Frio, Indicacao Modelo Funcional, Uniformes Especiais Franquias, Produto Site vs B2B.... Mistura FAQ-resolvíveis com casos pontuais.</div>
+</div>
+</div><div class="ticket-card" data-classif="conteudo" data-tag="tag3">
+<div class="ticket-head">
+<span class="ticket-tag-label">Regras Personalizacao</span>
+<span class="ticket-badge conteudo">🟢 Conteúdo</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">E o que posso personalizar? | Certo, tanto na camisa quanto na camiseta vai a logomarca apenas no peito | Olá, boa tarde | Vou levantar e compartilho contigo | Encaminhei no seu email</div>
+<div class="msg-bubble agent">Nós só limitamos onde tem costura, então não estamos nas laterais, barras, golas | O tamanho máximo é de 35 centímetros | Combinado, Rafael.
+
+Fico no aguardo da quantidade de peças e dos produtos que você gostaria de incluir no orçamento. | Oi, tudo bem? Aqui é do Insider Business.</div>
+<div class="msg-who">24 tickets · 8.1% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Conteúdo?</strong> Dúvidas sobre locais, tamanhos e limitações de estampa nas peças</div>
+</div>
+</div><div class="ticket-card" data-classif="conteudo" data-tag="tag4">
+<div class="ticket-head">
+<span class="ticket-tag-label">Pedido Misto Modelos</span>
+<span class="ticket-badge conteudo">🟢 Conteúdo</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Podem ter pequenas variações entre os modelos? Por exemplo algumas escrito professor outras e outras sem isso? | Logo pequeno na frente
+
+Logo grande atras escrito helix em baixo do Logo e em cima do Logo escrito professor em alguns modelos e staff em outroa | 33 escrito professor
+
+24 escrito staff
+
+</div>
+<div class="msg-bubble agent">Para que eu possa montar um orçamento sob medida para vocês, você poderia me enviar essas informações?
+
+
+- Quantidade exata (nosso mínimo é de 30 peças)
+- Modelo e cor desejada (conforme o portfólio d | Pode sim | Renan, 
+Segue a proposta comercial para a Tech T-Shirt e Sportee.
+A proposta já contem</div>
+<div class="msg-who">22 tickets · 7.4% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Conteúdo?</strong> Dúvidas sobre como combinar diferentes modelos, cores ou marcas em um mesmo pedido</div>
+</div>
+</div><div class="ticket-card" data-classif="conteudo" data-tag="tag5">
+<div class="ticket-head">
+<span class="ticket-tag-label">Minimo e Quantidade</span>
+<span class="ticket-badge conteudo">🟢 Conteúdo</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Olá, seria para entregar para minha equipe | Pode me passar o orçamento de 
+30 un
+45 un
+60 un</div>
+<div class="msg-bubble agent">Oi KARINA CASTRO! Tudo bem? Aqui é a equipe da Insider Business. Recebemos seu interesse em um pedido de 30 a 50 peças e queremos entender um pouquinho mais sobre a sua necessidade. Para começar, para | Olá, Karina! tudo bem?
+aqui estamos falando de camiseta? | você já conhece nossos modelos? | ness</div>
+<div class="msg-who">18 tickets · 6.0% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Conteúdo?</strong> Perguntas sobre quantidade mínima de pedido e variação de preço por volume</div>
+</div>
+</div><div class="ticket-card" data-classif="conteudo" data-tag="tag6">
+<div class="ticket-head">
+<span class="ticket-tag-label">Diferenca Modelos</span>
+<span class="ticket-badge conteudo">🟢 Conteúdo</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Consegue algum desconto por ser 50 unidades? | Vou encaminhar o modelo | No tecido de camisa de futebol vcs tem? | Seria um modelo assim | Porém vamos fazer ainda o modelo com a cor e a logo</div>
+<div class="msg-bubble agent">Olá Mayra! 
+
+Se a ideia é seguir uma linha mais “dry fit” / esportiva, acredito que o modelo que mais faz sentido dentro do nosso portfólio é a Sportee.
+
+https://www.insiderstore.com.br/products/t-shi | Oi, tudo bem? Aqui é do Insider Business. | Bom dia Mayra, ok fico no aguardo. | Caso você já ten</div>
+<div class="msg-who">12 tickets · 4.0% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Conteúdo?</strong> Comparações entre Tech T-Shirt, Daily T-Shirt e outros modelos do catálogo</div>
+</div>
+</div><div class="ticket-card" data-classif="conteudo" data-tag="tag7">
+<div class="ticket-head">
+<span class="ticket-tag-label">Mockup e Amostras</span>
+<span class="ticket-badge conteudo">🟢 Conteúdo</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">camiseta polo | Camiseta Polo Masculina Grafeno Edition | vocês n conseguem mandar o layout para pré aprovação | tipo.. fazer a arte na camisa polo preta.. por exemplo | Pra termos uma noção de como ficaria</div>
+<div class="msg-bubble agent">Oi Raira, boa tarde!
+Prazer, sou a Tainá. | Agradeço pelo retorno. :) | Você precisa de camisetas ou camisa social? | Raira, 
+Segue a proposta comercial para a Polo Grafeno.
+A proposta já contempla:
+- Frete
+- Personalização com estampa
+- Nossa exclusiva Bag de Lavagem, um diferencial Insider que ref</div>
+<div class="msg-who">10 tickets · 3.4% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Conteúdo?</strong> Perguntas sobre mockup virtual prévio e disponibilidade de amostras físicas</div>
+</div>
+</div><div class="ticket-card" data-classif="visualizacao" data-tag="tag8">
+<div class="ticket-head">
+<span class="ticket-tag-label">Tonalidades Cores</span>
+<span class="ticket-badge visualizacao">🔵 Visualização</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Esse é o menor valor que conseguimos ? | Seria as 3 camisas na cor verde | Qual seria esse verde? | Se conseguir ajustar o valor a gente pensa mas se não a melhor forma é parcelado. | Vou tentar te retornar o mais rapido possivel</div>
+<div class="msg-bubble agent">Combinado. 
+Consegue retornar até amanhã? | O valor tá bem justinho, qual será a forma de pagamento? 
+Conseguimos seguir por boleto? | No tom verde, eu tenho esse aqui: | Nori Green, ele é mais próximo ao verde militar</div>
+<div class="msg-who">7 tickets · 2.3% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Visualização?</strong> Consultas sobre tonalidades específicas de cores disponíveis no estoque</div>
+</div>
+</div><div class="ticket-card" data-classif="conteudo" data-tag="tag9">
+<div class="ticket-head">
+<span class="ticket-tag-label">O Que Inclui Preco</span>
+<span class="ticket-badge conteudo">🟢 Conteúdo</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Ok, estou aguardando só isso para enviar para a cliente | Olá, 
+Esse valor é com logo ? | Ok, obrigada | Olá boa tarde | Ainda não tivemos retorno</div>
+<div class="msg-bubble agent">Olá Sthefany, tudo bem?
+
+Conforme conversamos, segue a nossa proposta comercial e demais condições.
+
+Dentro dessa proposta, o valor final já contempla:
+
+Personalização
+Bag de Lavagem
+Frete
+Desenvolvim | Sim, dentro dessa proposta, o valor final já contempla:
+
+Personalização
+Bag de Lavagem
+Frete
+Dese</div>
+<div class="msg-who">7 tickets · 2.3% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Conteúdo?</strong> Dúvidas sobre o que está incluído no preço: frete, mockup, bag, personalização</div>
+</div>
+</div><div class="ticket-card" data-classif="conteudo" data-tag="tag10">
+<div class="ticket-head">
+<span class="ticket-tag-label">Prazo Producao Entrega</span>
+<span class="ticket-badge conteudo">🟢 Conteúdo</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Tenho uma dúvida, conseguimos conversar agora? | Qual o menor prazo de entrega de vcs para um pedido para Curitiba? | Pq eu tenho uma feira e gostaria de fazer um pedido | Eu tenho feira a partir do dia 12 | Vc não consegue entrega antes?</div>
+<div class="msg-bubble agent">podemos sim. | em torno de 25 dias corridos | qual seria o cep, por favor? | e a quantidade?</div>
+<div class="msg-who">7 tickets · 2.3% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Conteúdo?</strong> Perguntas sobre prazo de produção e entrega das camisetas personalizadas</div>
+</div>
+</div><div class="ticket-card" data-classif="conteudo" data-tag="tag11">
+<div class="ticket-head">
+<span class="ticket-tag-label">Catalogo Modelos</span>
+<span class="ticket-badge conteudo">🟢 Conteúdo</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">(sem amostra)</div>
+
+<div class="msg-who">7 tickets · 2.3% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Conteúdo?</strong> Solicitação de catálogo de modelos, cores e preços disponíveis</div>
+</div>
+</div>
+</div>
+</div>
+</main><script id="data" type="application/json">{"macros": [{"id": "tag0", "name": "Orcamento Inicial", "description": "Primeiro contato solicitando orçamento de camisetas personalizadas para empresa", "total": 79, "pct": 26.5, "class": "Conteúdo"}, {"id": "tag1", "name": "Disponibilidade Polo", "description": "Clientes perguntam sobre disponibilidade, cores e previsão de reposição do modelo polo", "total": 54, "pct": 18.1, "class": "Visualização"}, {"id": "tag2", "name": "Outros (long tail)", "description": "TAGs com volume baixo individual: White Label Etiqueta, Criacao Arte Design, Desconto Volume, Formas Pagamento, Agasalhos Frio, Indicacao Modelo Funcional, Uniformes Especiais Franquias, Produto Site vs B2B.... Mistura FAQ-resolvíveis com casos pontuais.", "total": 51, "pct": 17.0, "class": "Conteúdo"}, {"id": "tag3", "name": "Regras Personalizacao", "description": "Dúvidas sobre locais, tamanhos e limitações de estampa nas peças", "total": 24, "pct": 8.1, "class": "Conteúdo"}, {"id": "tag4", "name": "Pedido Misto Modelos", "description": "Dúvidas sobre como combinar diferentes modelos, cores ou marcas em um mesmo pedido", "total": 22, "pct": 7.4, "class": "Conteúdo"}, {"id": "tag5", "name": "Minimo e Quantidade", "description": "Perguntas sobre quantidade mínima de pedido e variação de preço por volume", "total": 18, "pct": 6.0, "class": "Conteúdo"}, {"id": "tag6", "name": "Diferenca Modelos", "description": "Comparações entre Tech T-Shirt, Daily T-Shirt e outros modelos do catálogo", "total": 12, "pct": 4.0, "class": "Conteúdo"}, {"id": "tag7", "name": "Mockup e Amostras", "description": "Perguntas sobre mockup virtual prévio e disponibilidade de amostras físicas", "total": 10, "pct": 3.4, "class": "Conteúdo"}, {"id": "tag8", "name": "Tonalidades Cores", "description": "Consultas sobre tonalidades específicas de cores disponíveis no estoque", "total": 7, "pct": 2.3, "class": "Visualização"}, {"id": "tag9", "name": "O Que Inclui Preco", "description": "Dúvidas sobre o que está incluído no preço: frete, mockup, bag, personalização", "total": 7, "pct": 2.3, "class": "Conteúdo"}, {"id": "tag10", "name": "Prazo Producao Entrega", "description": "Perguntas sobre prazo de produção e entrega das camisetas personalizadas", "total": 7, "pct": 2.3, "class": "Conteúdo"}, {"id": "tag11", "name": "Catalogo Modelos", "description": "Solicitação de catálogo de modelos, cores e preços disponíveis", "total": 7, "pct": 2.3, "class": "Conteúdo"}], "total": 298, "tetos": {"Conservador": 89.9, "Realista": 93.0, "Otimista": 95.2}, "retencao": {"Conservador": {"Conteúdo": 1.0, "Edição": 0.4, "Visualização": 0.6, "Escalonado N3": 0.0}, "Realista": {"Conteúdo": 1.0, "Edição": 0.55, "Visualização": 0.75, "Escalonado N3": 0.0}, "Otimista": {"Conteúdo": 1.0, "Edição": 0.75, "Visualização": 0.85, "Escalonado N3": 0.0}}, "pricing_tiers": [[4999, 3.89], [9999, 3.68], [24999, 3.31], [49999, 2.61], [1000000000, 2.42]]}</script>
+<script>
+const DATA = JSON.parse(document.getElementById('data').textContent);
+const TETOS = DATA.retencao;
+const TETO_POND = DATA.tetos;
+let currentScenario = 'Realista';
+let op = { ttr:4, trt:24, csat:75, vol:3000 };
+let roiPeriod = 'mes';
+
+const CSTATE = {};
+DATA.macros.forEach(m => {
+  CSTATE[m.id] = {
+    cls: m.class,
+    include: m.class !== 'Escalonado N3',
+    ret: m.class === 'Conteúdo' ? 100 : (m.class === 'Edição' ? 65 : (m.class === 'Visualização' ? 75 : 5))
+  };
+});
+
+function showTab(id, btn) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(el => el.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  if (id === 'impacto') renderImpact();
+}
+
+function computeCustomTeto() {
+  let s = 0;
+  DATA.macros.forEach(m => {
+    const st = CSTATE[m.id];
+    if (st.include) s += m.total * st.ret / 100;
+  });
+  return s / DATA.total * 100;
+}
+
+function updateDistribution() {
+  const dist = {'Conteúdo':0, 'Edição':0, 'Visualização':0, 'Escalonado N3':0};
+  DATA.macros.forEach(m => {
+    const st = CSTATE[m.id];
+    dist[st.cls] = (dist[st.cls] || 0) + m.total;
+  });
+  const total = DATA.total;
+  const conPct = dist['Conteúdo'] / total * 100;
+  const conN = dist['Conteúdo'];
+  const edN = dist['Edição'] || 0;
+  const edPct = edN / total * 100;
+  const vizN = dist['Visualização'] || 0;
+  const vizPct = vizN / total * 100;
+  const n3N = dist['Escalonado N3'];
+  const n3Pct = n3N / total * 100;
+  const r = DATA.retencao[scenario] || DATA.retencao['Realista'];
+  const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+  set('card-cont-pct', Math.round(conPct) + '%');
+  set('card-cont-n', conN.toLocaleString('pt-BR'));
+  set('card-ed-pct', Math.round(edPct) + '%');
+  set('card-ed-n', edN.toLocaleString('pt-BR'));
+  set('card-ed-teto', 'teto ' + Math.round((r['Edição']||0)*100) + '%');
+  set('card-viz-pct', Math.round(vizPct) + '%');
+  set('card-viz-n', vizN.toLocaleString('pt-BR'));
+  set('card-viz-teto', 'teto ' + Math.round((r['Visualização']||0)*100) + '%');
+  set('card-n3-pct', n3Pct.toFixed(1) + '%');
+  set('card-n3-n', n3N.toLocaleString('pt-BR'));
+  ['card-cont-pct','card-ed-pct','card-viz-pct','card-n3-pct'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.style.transition = 'transform 0.18s';
+      el.style.transform = 'scale(1.06)';
+      setTimeout(() => { el.style.transform = 'scale(1)'; }, 200);
+    }
+  });
+}
+
+function setHeroScenario(name) {
+  document.querySelectorAll('.sc-sel-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('sel-'+name).classList.add('active');
+  currentScenario = name;
+  let teto = (name === 'Customizado') ? computeCustomTeto() : TETO_POND[name];
+  document.getElementById('hero-teto').textContent = Math.round(teto) + '%';
+  document.getElementById('hero-teto-sub').textContent = 'Cenário ' + name;
+  const liveEl = document.getElementById('live-teto');
+  if (liveEl) liveEl.textContent = Math.round(teto) + '%';
+  const liveDelta = document.getElementById('live-delta');
+  if (liveDelta) {
+    const realTeto = TETO_POND['Realista'];
+    const d = teto - realTeto;
+    const sign = d >= 0 ? '+' : '';
+    liveDelta.textContent = sign + d.toFixed(1) + 'pp vs. Realista padrão';
+  }
+  updateDistribution();
+  renderImpact();
+  renderROI();
+}
+
+function setCompMode(mode, btn) {
+  document.querySelectorAll('#composicao .mode-toggle button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const show = (mode === 'custom');
+  document.querySelectorAll('.bar-customize').forEach(el => el.style.display = show ? 'flex' : 'none');
+  document.getElementById('comp-live-banner').style.display = show ? 'block' : 'none';
+  if (show) setHeroScenario('Customizado');
+}
+
+document.querySelectorAll('.bar-row').forEach(row => {
+  const id = row.dataset.id;
+  const incEl = row.querySelector('input[data-action="include"]');
+  const clsEl = row.querySelector('select[data-action="cls"]');
+  const retEl = row.querySelector('input[data-action="ret"]');
+  const pctEl = row.querySelector('.ret-pct');
+  if (!incEl) return;
+  if (CSTATE[id].cls === 'Escalonado N3') incEl.checked = false;
+  pctEl.textContent = retEl.value + '%';
+  function onChange() {
+    CSTATE[id].include = incEl.checked;
+    CSTATE[id].cls = clsEl.value;
+    CSTATE[id].ret = parseInt(retEl.value);
+    row.classList.toggle('excluded', !incEl.checked);
+    pctEl.textContent = retEl.value + '%';
+    if (currentScenario === 'Customizado') {
+      const teto = computeCustomTeto();
+      const heroEl = document.getElementById('hero-teto');
+      const liveEl = document.getElementById('live-teto');
+      const liveDelta = document.getElementById('live-delta');
+      if (heroEl) {
+        heroEl.textContent = Math.round(teto) + '%';
+        heroEl.style.transition = 'transform 0.18s';
+        heroEl.style.transform = 'scale(1.08)';
+        setTimeout(() => { heroEl.style.transform = 'scale(1)'; }, 200);
+      }
+      if (liveEl) {
+        liveEl.textContent = Math.round(teto) + '%';
+        liveEl.style.transition = 'transform 0.18s';
+        liveEl.style.transform = 'scale(1.08)';
+        setTimeout(() => { liveEl.style.transform = 'scale(1)'; }, 200);
+      }
+      if (liveDelta) {
+        const realTeto = TETO_POND['Realista'];
+        const d = teto - realTeto;
+        const sign = d >= 0 ? '+' : '';
+        liveDelta.textContent = sign + d.toFixed(1) + 'pp vs. Realista padrão';
+      }
+      updateDistribution();
+      renderImpact();
+      renderROI();
+    }
+  }
+  incEl.addEventListener('change', onChange);
+  clsEl.addEventListener('change', () => {
+    const def = clsEl.value === 'Conteúdo' ? 100 : (clsEl.value === 'Edição' ? 65 : (clsEl.value === 'Visualização' ? 75 : 5));
+    retEl.value = def;
+    onChange();
+  });
+  retEl.addEventListener('input', onChange);
+});
+
+function fmt(n) { return n.toLocaleString('pt-BR', {maximumFractionDigits:0}); }
+function fmtBR(n) { return 'R$ ' + n.toLocaleString('pt-BR', {maximumFractionDigits:0}); }
+
+function changeOp(key, d) {
+  const limits = { ttr:[1,48], trt:[2,168], csat:[10,100], vol:[200,100000] };
+  op[key] = Math.max(limits[key][0], Math.min(limits[key][1], op[key]+d));
+  renderImpact();
+}
+
+function getCurrentTeto() {
+  return (currentScenario === 'Customizado') ? computeCustomTeto() : TETO_POND[currentScenario];
+}
+
+function renderImpact() {
+  const teto = getCurrentTeto() / 100;
+  const iaVol = Math.round(op.vol * teto);
+  const human = op.vol - iaVol;
+  const trtIA = Math.max(1, Math.round(op.trt * 0.35));
+  const csatIA = Math.min(98, Math.round(op.csat * 1.18));
+  const pctFree = Math.round((iaVol / op.vol) * 100);
+  document.getElementById('op-ttr').textContent = op.ttr;
+  document.getElementById('op-trt').textContent = op.trt;
+  document.getElementById('op-csat').textContent = op.csat;
+  document.getElementById('op-vol').textContent = fmt(op.vol);
+  const mg = document.getElementById('metricsGrid');
+  if (mg) mg.innerHTML = `
+    <div class="impact-card highlight">
+      <div class="impact-label">⚡ Tempo de 1ª resposta</div>
+      <div class="impact-compare">
+        <div class="impact-before"><div class="impact-val before">${op.ttr}h</div><div class="impact-sub">Hoje</div></div>
+        <div class="impact-arrow">→</div>
+        <div class="impact-after"><div class="impact-val after">&lt;5min</div><div class="impact-sub">Com ClaudIA</div></div>
+      </div>
+      <div style="text-align:center"><span class="impact-delta">↓ ${Math.round(op.ttr*60/5)}× mais rápido</span></div>
+    </div>
+    <div class="impact-card">
+      <div class="impact-label">🕐 Tempo de resolução</div>
+      <div class="impact-compare">
+        <div class="impact-before"><div class="impact-val before">${op.trt}h</div><div class="impact-sub">Hoje (média)</div></div>
+        <div class="impact-arrow">→</div>
+        <div class="impact-after"><div class="impact-val after">${trtIA}h</div><div class="impact-sub">Tickets automatizados</div></div>
+      </div>
+      <div style="text-align:center"><span class="impact-delta">↓ 65% mais rápido</span></div>
+    </div>
+    <div class="impact-card">
+      <div class="impact-label">😊 CSAT estimado</div>
+      <div class="impact-compare">
+        <div class="impact-before"><div class="impact-val before">${op.csat}%</div><div class="impact-sub">Hoje</div></div>
+        <div class="impact-arrow">→</div>
+        <div class="impact-after"><div class="impact-val after">${csatIA}%</div><div class="impact-sub">Projeção com ClaudIA</div></div>
+      </div>
+      <div style="text-align:center"><span class="impact-delta">↑ +${csatIA - op.csat}pp de satisfação</span></div>
+    </div>
+    <div class="impact-card highlight">
+      <div class="impact-label">🤖 Tickets resolvidos pela ClaudIA</div>
+      <div class="impact-compare">
+        <div class="impact-before"><div class="impact-val before">0</div><div class="impact-sub">Hoje</div></div>
+        <div class="impact-arrow">→</div>
+        <div class="impact-after"><div class="impact-val after">${fmt(iaVol)}</div><div class="impact-sub">Por mês</div></div>
+      </div>
+      <div style="text-align:center"><span class="impact-delta">${pctFree}% do volume total</span></div>
+    </div>`;
+  const sg = document.getElementById('scaleGrid');
+  if (sg) sg.innerHTML = `
+    <div class="scale-card"><div class="scale-val">+50%</div><div class="scale-label">${fmt(Math.round(op.vol*1.5))} tickets/mês<br>sem novo headcount</div></div>
+    <div class="scale-card featured"><div class="scale-val">2×</div><div class="scale-label">${fmt(op.vol*2)} tickets/mês<br>mesma equipe</div></div>
+    <div class="scale-card"><div class="scale-val">3×</div><div class="scale-label">${fmt(op.vol*3)} tickets/mês<br>com pequeno reforço</div></div>`;
+  const tg = document.getElementById('timeGrid');
+  if (tg) tg.innerHTML = `
+    <div class="time-card"><div class="time-icon">⏱️</div><div class="time-title">${fmt(Math.round(pctFree * op.vol * 0.05))}h liberadas/mês</div><div class="time-desc">Horas que o time para de gastar em tickets repetitivos e usa em casos complexos.</div></div>
+    <div class="time-card"><div class="time-icon">🎯</div><div class="time-title">Foco no que importa</div><div class="time-desc">Os ${fmt(human)} tickets humanos/mês recebem atenção total — casos complexos e exceções.</div></div>
+    <div class="time-card"><div class="time-icon">📈</div><div class="time-title">Escala sem contratação</div><div class="time-desc">Crescimento absorvido pela ClaudIA — equipe atual suporta múltiplos do volume sem novo headcount.</div></div>`;
+}
+
+function setImpactMode(mode, btn) {
+  document.querySelectorAll('#impacto .mode-toggle button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('impact-qual').style.display = (mode === 'qual') ? '' : 'none';
+  document.getElementById('impact-roi').style.display = (mode === 'roi') ? '' : 'none';
+  if (mode === 'roi') renderROI();
+}
+
+function priceForVolume(v) {
+  for (const [cap, p] of DATA.pricing_tiers) { if (v <= cap) return p; }
+  return DATA.pricing_tiers[DATA.pricing_tiers.length-1][1];
+}
+
+let priceManuallySet = false;
+function renderROI() {
+  const teto = getCurrentTeto();
+  const vol = parseInt(document.getElementById('roi-vol').value) || 0;
+  const setup = parseFloat(document.getElementById('roi-setup').value) || 0;
+  const priceEl = document.getElementById('roi-price');
+  if (!priceManuallySet) priceEl.value = priceForVolume(vol).toFixed(2);
+  const price = parseFloat(priceEl.value) || 0;
+  const resolvidos = vol * teto / 100;
+  const residual = vol - resolvidos;
+  const custoVar = resolvidos * price;
+  const mult = roiPeriod === 'ano' ? 12 : 1;
+  document.getElementById('roi-teto').value = Math.round(teto) + '% (' + currentScenario + ')';
+  document.getElementById('roi-resolvidos').textContent = fmt(resolvidos*mult);
+  document.getElementById('roi-custo').textContent = fmtBR(custoVar*mult);
+  const cpt = resolvidos > 0 ? (custoVar + setup/12) / resolvidos : 0;
+  document.getElementById('roi-cpt').textContent = fmtBR(cpt);
+  document.getElementById('roi-residual').textContent = fmt(residual*mult);
+}
+
+function setRoiPeriod(p, btn) {
+  document.querySelectorAll('.roi-period button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  roiPeriod = p;
+  renderROI();
+}
+
+document.getElementById('roi-vol').addEventListener('input', () => { priceManuallySet = false; renderROI(); });
+document.getElementById('roi-price').addEventListener('input', () => { priceManuallySet = true; renderROI(); });
+document.getElementById('roi-setup').addEventListener('input', renderROI);
+
+function filterAudit(filter, btn) {
+  document.querySelectorAll('#auditFilterBar .filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const cards = document.querySelectorAll('.ticket-card');
+  let visible = 0;
+  cards.forEach(card => {
+    let show = false;
+    if (filter === 'all') show = true;
+    else if (filter.startsWith('classif-')) show = card.dataset.classif === filter.replace('classif-','');
+    card.classList.toggle('hidden', !show);
+    if (show) visible++;
+  });
+  document.getElementById('auditCount').textContent = visible + ' de ' + cards.length + ' exemplos';
+}
+
+renderImpact();
+renderROI();
+filterAudit('all', document.querySelector('#auditFilterBar .filter-btn'));
+</script>
+</body>
+</html>
